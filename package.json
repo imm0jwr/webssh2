@@ -1,0 +1,16 @@
+{
+  "name": "productecho-webssh2-gateway",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Password-protected ProductEcho gateway for WebSSH2",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "http-proxy": "1.18.1"
+  }
+}
