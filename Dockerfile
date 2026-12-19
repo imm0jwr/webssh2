@@ -10,7 +10,9 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/* \
     && git clone --depth 1 --branch "${WEBSSH2_REF}" https://github.com/billchurch/webssh2.git /opt/webssh2 \
     && cd /opt/webssh2 \
-    && npm ci --omit=dev
+    && npm ci --include=dev \
+    && npm run build \
+    && npm prune --omit=dev
 
 WORKDIR /app
 COPY package.json ./
