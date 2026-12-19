@@ -1,7 +1,7 @@
 import http from "node:http";
 import { spawn } from "node:child_process";
 import { timingSafeEqual } from "node:crypto";
-import { createProxyServer } from "http-proxy";
+import httpProxy from "http-proxy";
 
 const PORT = Number(process.env.PORT || 8080);
 const APP_AUTH_USER = process.env.APP_AUTH_USER || "";
@@ -49,7 +49,7 @@ function unauthorized(res) {
   res.end("Authentication required");
 }
 
-const proxy = createProxyServer({
+const proxy = httpProxy.createProxyServer({
   target: `http://127.0.0.1:${INTERNAL_PORT}`,
   ws: true,
   xfwd: true,
